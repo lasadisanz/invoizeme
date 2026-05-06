@@ -1,0 +1,56 @@
+import { Invoice } from '@/types/invoice';
+
+export const sampleInvoice: Invoice = {
+  id: 'inv-001',
+  userId: 'user-1',
+  invoiceNumber: 'INV-2026-001',
+  status: 'sent',
+  templateId: 'modern-minimal',
+  business: {
+    name: 'Auckland Web Studio',
+    email: 'hello@aucklandweb.co.nz',
+    phone: '+64 21 555 0100',
+    address: '123 Queen Street\nAuckland 1010\nNew Zealand',
+    taxId: '123-456-789',
+    taxIdLabel: 'GST Number',
+  },
+  client: {
+    name: 'Harbour Bridge Cafe',
+    email: 'accounts@harbourbridge.co.nz',
+    address: '88 Marine Drive\nDevonport\nAuckland 0624',
+  },
+  issueDate: '2026-05-06',
+  dueDate: '2026-06-05',
+  lineItems: [
+    {
+      id: '1',
+      description: 'Website redesign — homepage and 5 inner pages',
+      quantity: 1,
+      unitPrice: 3500,
+      taxRate: 15,
+    },
+    {
+      id: '2',
+      description: 'Content migration from old site',
+      quantity: 8,
+      unitPrice: 120,
+      taxRate: 15,
+    },
+    {
+      id: '3',
+      description: 'Domain & hosting setup',
+      quantity: 1,
+      unitPrice: 250,
+      taxRate: 15,
+    },
+  ],
+  currency: 'NZD',
+  taxMode: 'exclusive',
+  notes: 'Thanks for the great work together this month.',
+  paymentTerms: 'Payment due within 30 days. Direct deposit to ANZ 01-1234-5678901-00.',
+  subtotal: 4710,
+  taxTotal: 706.5,
+  total: 5416.5,
+  createdAt: '2026-05-06T10:00:00Z',
+  updatedAt: '2026-05-06T10:00:00Z',
+};
