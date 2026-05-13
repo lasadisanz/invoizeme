@@ -17,10 +17,10 @@ export default function Home() {
           </Link>
           <nav className="flex items-center gap-6 text-sm">
             <Link
-              href="/preview"
+              href="/templates"
               className="text-ink-soft hover:text-ink transition-colors"
             >
-              See a sample
+              Browse templates
             </Link>
             <Link
               href="/create"

@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Invoice, LineItem, Currency, TaxMode } from '@/types/invoice';
 import { templates, getTemplate } from '@/components/templates/registry';
 import { createEmptyInvoice } from '@/lib/empty-invoice';
@@ -9,7 +10,24 @@ import { Plus, Trash2, Download, ArrowLeft, Upload } from 'lucide-react';
 import Link from 'next/link';
 
 export default function CreatePage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-cream" aria-hidden />}>
+      <CreatePageContent />
+    </Suspense>
+  );
+}
+
+function CreatePageContent() {
   const [invoice, setInvoice] = useState<Invoice>(() => createEmptyInvoice());
+
+  const searchParams = useSearchParams();
+  const templateParam = searchParams.get('template');
+
+  useEffect(() => {
+    if (templateParam) {
+      setInvoice((p) => ({ ...p, templateId: templateParam }));
+    }
+  }, [templateParam]);
 
   // Recompute totals whenever line items or tax mode change
   const totals = useMemo(
