@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { Invoice, LineItem, Currency, TaxMode } from '@/types/invoice';
-import { ModernMinimal } from '@/components/templates/ModernMinimal';
+import { templates, getTemplate } from '@/components/templates/registry';
 import { createEmptyInvoice } from '@/lib/empty-invoice';
 import { calculateTotals } from '@/lib/tax';
 import { Plus, Trash2, Download, ArrowLeft, Upload } from 'lucide-react';
@@ -19,6 +19,8 @@ export default function CreatePage() {
 
   // Apply computed totals to what the preview sees
   const invoiceWithTotals: Invoice = { ...invoice, ...totals };
+
+  const SelectedTemplate = getTemplate(invoice.templateId).component;
 
   const updateBusiness = (field: keyof Invoice['business'], value: string) => {
     setInvoice((p) => ({ ...p, business: { ...p.business, [field]: value } }));
@@ -133,6 +135,12 @@ export default function CreatePage() {
                   { value: 'inclusive', label: 'Tax inclusive (in price)' },
                   { value: 'none', label: 'No tax' },
                 ]}
+              />
+              <SelectField
+                label="Template"
+                value={invoice.templateId}
+                onChange={(v) => setInvoice((p) => ({ ...p, templateId: v }))}
+                options={templates.map((t) => ({ value: t.id, label: t.name }))}
               />
             </div>
           </section>
@@ -273,7 +281,7 @@ export default function CreatePage() {
 
         {/* Live preview pane */}
         <div className="lg:sticky lg:top-6 self-start max-h-[calc(100vh-3rem)] overflow-y-auto print:max-h-none print:overflow-visible print:static">
-          <ModernMinimal invoice={invoiceWithTotals} />
+          <SelectedTemplate invoice={invoiceWithTotals} />
         </div>
       </div>
     </div>
